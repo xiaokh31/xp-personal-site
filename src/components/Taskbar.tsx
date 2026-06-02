@@ -54,6 +54,10 @@ export function Taskbar() {
                 <span className="startMenuIcon startMenuIcon-profile" aria-hidden="true" />
                 个人档案
               </button>
+              <button type="button" onClick={() => launchFromStart('bitcoin')}>
+                <span className="startMenuIcon startMenuIcon-bitcoin" aria-hidden="true" />
+                比特币行情
+              </button>
               <button type="button" onClick={() => launchFromStart('my-computer')}>
                 <span className="startMenuIcon startMenuIcon-computer" aria-hidden="true" />
                 我的电脑

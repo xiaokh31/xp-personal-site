@@ -22,6 +22,10 @@ export function openApp(appId: AppId) {
     return store.openWindow({ appId, title: '个人档案' });
   }
 
+  if (appId === 'bitcoin') {
+    return store.openWindow({ appId, title: '比特币实时行情' });
+  }
+
   if (appId === 'music') {
     return store.openWindow({ appId, title: '千千静听' });
   }

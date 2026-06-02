@@ -94,6 +94,14 @@ export const fileSystem: FileNode = {
           children: [shortcut('qvod-exe', 'QvodPlayer.exe', 'D:\\快播\\QvodPlayer.exe', 'video')]
         },
         {
+          id: 'd-bitcoin',
+          name: '比特币行情',
+          kind: 'folder',
+          path: 'D:\\比特币行情',
+          icon: 'folder',
+          children: [shortcut('bitcoin-exe', 'BitcoinTicker.exe', 'D:\\比特币行情\\BitcoinTicker.exe', 'bitcoin')]
+        },
+        {
           id: 'd-games',
           name: '游戏',
           kind: 'folder',

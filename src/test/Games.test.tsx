@@ -38,6 +38,7 @@ describe('Games', () => {
     for (const game of GAMES) {
       expect(screen.getByText(game.name)).toBeInTheDocument();
     }
+    expect(screen.getByText('连连看')).toBeInTheDocument();
 
     fireEvent.doubleClick(screen.getByText('2048'));
     expect(useWindowStore.getState().windows[0]).toMatchObject({ appId: 'game', title: '2048' });

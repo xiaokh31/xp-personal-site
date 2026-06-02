@@ -4,8 +4,8 @@ export function ProfileApp() {
   return (
     <section className="profileApp" aria-label="个人档案">
       <div className="profileHero">
-        <div className="profileAvatar" aria-hidden="true">
-          <span>{profile.handle.slice(0, 2).toUpperCase()}</span>
+        <div className="profileAvatar">
+          <img src="/assets/avatar.jpg" alt="StoneGame 头像" />
         </div>
         <div className="profileHeadline">
           <span className="profileStatus">{profile.status}</span>

@@ -40,6 +40,14 @@ export const GAMES: GameDefinition[] = [
     license: 'MIT License',
     src: '/games/astray/index.html',
     description: '键盘控制角色逃出俯视角迷宫。'
+  },
+  {
+    id: 'link-link',
+    name: '连连看',
+    type: '经典消除',
+    license: 'Original Mini Game',
+    src: '/games/link-link/index.html',
+    description: '复古图标配对消除，连线转折不超过两次。'
   }
 ];
 

@@ -2,18 +2,27 @@ export type AppId =
   | 'my-computer'
   | 'recycle-bin'
   | 'profile'
+  | 'bitcoin'
   | 'music'
   | 'video'
   | 'games'
   | 'game'
   | 'message';
 
-export type DesktopIconId = 'my-computer' | 'recycle-bin' | 'profile' | 'music' | 'video' | 'games';
+export type DesktopIconId =
+  | 'my-computer'
+  | 'recycle-bin'
+  | 'profile'
+  | 'bitcoin'
+  | 'music'
+  | 'video'
+  | 'games';
 
 export type IconKind =
   | 'computer'
   | 'recycle'
   | 'profile'
+  | 'bitcoin'
   | 'music'
   | 'video'
   | 'games'

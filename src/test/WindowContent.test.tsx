@@ -16,6 +16,7 @@ describe('miscellaneous XP app content', () => {
     expect(screen.getByRole('region', { name: '个人档案' })).toBeInTheDocument();
     expect(screen.getByText('StoneGame')).toBeInTheDocument();
     expect(screen.getByText('React')).toBeInTheDocument();
+    expect(screen.getByAltText('StoneGame 头像')).toHaveAttribute('src', '/assets/avatar.jpg');
   });
 
   it('renders system messages with an acknowledgement button', () => {

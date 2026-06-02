@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>连连看</title>
+    <link rel="stylesheet" href="../game.css" />
+    <style>
+      main { grid-template-rows: auto auto 1fr auto; }
+      .board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; min-height: 0; }
+      .tile {
+        display: grid;
+        place-items: center;
+        border: 2px solid #d8e2f1;
+        color: #111827;
+        background: linear-gradient(#fff, #dbeafe);
+        font-size: 30px;
+        font-weight: 700;
+      }
+      .tile.selected { border-color: #facc15; background: #fef3c7; }
+      .tile.cleared { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>连连看</h1>
+      <p>点击两个相同图标进行消除，清空棋盘即可通关。</p>
+      <section class="board" id="board" aria-label="连连看棋盘"></section>
+      <div class="bar"><span id="status"></span><button id="restart" type="button">重新开始</button></div>
+    </main>
+    <script>
+      const icons = ['★', '◆', '●', '▲', '■', '♥', '☀', '☂', '♣', '♠', '♪', '✿', '☕', '⌘', '◎', '◇'];
+      const board = document.getElementById('board');
+      const status = document.getElementById('status');
+      const restart = document.getElementById('restart');
+      let tiles = [];
+      let selected = null;
+      let cleared = 0;
+      let moves = 0;
+
+      function shuffle(items) {
+        for (let index = items.length - 1; index > 0; index -= 1) {
+          const swap = Math.floor(Math.random() * (index + 1));
+          [items[index], items[swap]] = [items[swap], items[index]];
+        }
+        return items;
+      }
+
+      function render() {
+        board.innerHTML = '';
+        tiles.forEach((tile, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'tile';
+          button.textContent = tile.icon;
+          if (tile.cleared) button.classList.add('cleared');
+          if (selected === index) button.classList.add('selected');
+          button.addEventListener('click', () => choose(index));
+          board.appendChild(button);
+        });
+        status.textContent = cleared === tiles.length ? `通关完成，步数: ${moves}` : `已消除: ${cleared / 2}/${tiles.length / 2}  步数: ${moves}`;
+      }
+
+      function choose(index) {
+        if (tiles[index].cleared) return;
+        if (selected === null) {
+          selected = index;
+          render();
+          return;
+        }
+        if (selected === index) {
+          selected = null;
+          render();
+          return;
+        }
+        moves += 1;
+        if (tiles[selected].icon === tiles[index].icon) {
+          tiles[selected].cleared = true;
+          tiles[index].cleared = true;
+          cleared += 2;
+        }
+        selected = null;
+        render();
+      }
+
+      function reset() {
+        const pairSet = icons.slice(0, 16).flatMap((icon) => [icon, icon]);
+        tiles = shuffle(pairSet).map((icon) => ({ icon, cleared: false }));
+        selected = null;
+        cleared = 0;
+        moves = 0;
+        render();
+      }
+
+      restart.addEventListener('click', reset);
+      reset();
+    </script>
+  </body>
+</html>

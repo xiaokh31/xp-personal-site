@@ -292,6 +292,11 @@ button {
   background: linear-gradient(135deg, #ffe28a, #d97f22);
 }
 
+.startMenuIcon-bitcoin {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2b7, #f6a400 58%, #c67600);
+}
+
 .startMenuSeparator {
   height: 1px;
   margin: 4px 0;
@@ -559,6 +564,34 @@ button {
   border-radius: 10px 10px 4px 4px;
   background: #fff;
   box-shadow: 0 1px 0 #0f4c98;
+}
+
+.iconGlyph-bitcoin span {
+  inset: 5px;
+  border: 2px solid #8d5400;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff2b7, #f6a400 58%, #c67600);
+}
+
+.iconGlyph-bitcoin::before {
+  top: 9px;
+  left: 18px;
+  color: #fff;
+  content: "B";
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 1px 1px #7a4500;
+}
+
+.iconGlyph-bitcoin::after {
+  top: 9px;
+  left: 16px;
+  width: 2px;
+  height: 25px;
+  background: #fff;
+  box-shadow: 13px 0 #fff;
 }
 
 .iconGlyph-music span {
@@ -834,16 +867,15 @@ button {
 
 .profileAvatar {
   position: relative;
-  display: grid;
   width: 100px;
   height: 100px;
-  place-items: center;
   border: 2px solid #9defff;
   border-radius: 12px;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.35), transparent),
     linear-gradient(#1ba5d7, #2346b8 55%, #151b56);
   box-shadow: 0 0 22px rgba(42, 210, 255, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.3);
+  overflow: hidden;
 }
 
 .profileAvatar::after {
@@ -853,10 +885,11 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.34);
 }
 
-.profileAvatar span {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0;
+.profileAvatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profileHeadline h2 {
@@ -1033,6 +1066,172 @@ button {
   grid-column: 2;
   justify-self: end;
   min-width: 82px;
+}
+
+.bitcoinTicker {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: #f9fbff;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 194, 48, 0.26), transparent 26%),
+    linear-gradient(145deg, #07111f, #10253c 54%, #140f08);
+}
+
+.bitcoinHeader {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bitcoinHeader > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bitcoinSymbol {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid #ffdf8a;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #ffd56b, #f29f05 58%, #a55c00);
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(255, 180, 53, 0.5);
+}
+
+.bitcoinHeader h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 23px;
+}
+
+.bitcoinHeader p {
+  margin: 3px 0 0;
+  color: #9fb6cc;
+}
+
+.bitcoinBadge {
+  border: 1px solid #8dffb2;
+  padding: 4px 10px;
+  color: #9fffc0;
+  background: rgba(30, 145, 79, 0.24);
+  font-weight: 700;
+}
+
+.bitcoinQuotePanel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bitcoinQuotePanel > div {
+  border: 1px solid rgba(255, 213, 107, 0.3);
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bitcoinQuotePanel span {
+  display: block;
+  margin-bottom: 6px;
+  color: #adc0d2;
+}
+
+.bitcoinQuotePanel strong {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-size: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketUp {
+  color: #74ff9a !important;
+}
+
+.marketDown {
+  color: #ff7a7a !important;
+}
+
+.bitcoinRangeTabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.bitcoinRangeTabs button {
+  min-width: 72px;
+  border: 1px solid rgba(255, 213, 107, 0.4);
+  padding: 5px 10px;
+  color: #f9fbff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.bitcoinRangeTabs button[aria-selected="true"] {
+  color: #241703;
+  background: linear-gradient(#ffe596, #f6a400);
+}
+
+.bitcoinChart {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 180px;
+  place-items: stretch;
+  border: 1px solid rgba(153, 190, 224, 0.28);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    rgba(0, 0, 0, 0.28);
+  background-size: 100% 42px, 80px 100%;
+}
+
+.bitcoinChart svg {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+}
+
+.bitcoinChartFill {
+  fill: url("#btcGlow");
+}
+
+.bitcoinChartLine {
+  fill: none;
+  stroke: #ffcf5a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 8px rgba(255, 207, 90, 0.58));
+}
+
+.bitcoinChartEmpty {
+  display: grid;
+  place-items: center;
+  color: #adc0d2;
+}
+
+.bitcoinFooter {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  gap: 12px;
+  color: #9fb6cc;
+  font-size: 12px;
+}
+
+.bitcoinError {
+  margin: 0;
+  color: #ffc4b8;
 }
 
 .musicPlayer {
@@ -1304,6 +1503,37 @@ button {
   line-height: 1.55;
 }
 
+.bsodPlayer {
+  display: grid;
+  gap: 10px;
+  border: 1px solid #fff;
+  margin: 22px 0;
+  padding: 12px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bsodPlayer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bsodPlayer button {
+  justify-self: start;
+  min-width: 88px;
+  border: 1px solid #fff;
+  padding: 5px 12px;
+  color: #0000aa;
+  background: #fff;
+  box-shadow: none;
+}
+
+.bsodPlayer small {
+  color: #d8d8ff;
+}
+
 .theme-classic {
   color: #000;
 }
@@ -1472,6 +1702,40 @@ button {
   border-color: #808080;
   color: #000;
   background: #dfdfdf;
+}
+
+.theme-classic .bitcoinTicker {
+  color: #000;
+  background: #c0c0c0;
+}
+
+.theme-classic .bitcoinHeader h2,
+.theme-classic .bitcoinQuotePanel strong {
+  color: #000;
+}
+
+.theme-classic .bitcoinHeader p,
+.theme-classic .bitcoinQuotePanel span,
+.theme-classic .bitcoinFooter,
+.theme-classic .bitcoinChartEmpty {
+  color: #404040;
+}
+
+.theme-classic .bitcoinQuotePanel > div,
+.theme-classic .bitcoinChart {
+  border-color: #808080;
+  background: #fff;
+}
+
+.theme-classic .bitcoinRangeTabs button {
+  border-color: #808080;
+  color: #000;
+  background: #c0c0c0;
+}
+
+.theme-classic .bitcoinRangeTabs button[aria-selected="true"] {
+  color: #fff;
+  background: #000080;
 }
 
 @media (max-width: 767px) {

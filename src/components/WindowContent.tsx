@@ -1,4 +1,5 @@
 import type { WindowRecord } from '../types';
+import { BitcoinTicker } from './BitcoinTicker';
 import { FileExplorer } from './FileExplorer';
 import { GameFrame } from './GameFrame';
 import { GamesDirectory } from './GamesDirectory';
@@ -24,6 +25,10 @@ export function WindowContent({ window }: WindowContentProps) {
 
   if (window.appId === 'profile') {
     return <ProfileApp />;
+  }
+
+  if (window.appId === 'bitcoin') {
+    return <BitcoinTicker />;
   }
 
   if (window.appId === 'music') {

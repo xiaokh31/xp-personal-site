@@ -15,8 +15,8 @@ describe('virtual file system', () => {
   });
 
   it('contains installed software folders and game shortcuts on D drive', () => {
-    expect(listChildren('D:').map((node) => node.name)).toEqual(['千千静听', '快播', '游戏']);
-    expect(listChildren('D:\\游戏')).toHaveLength(5);
+    expect(listChildren('D:').map((node) => node.name)).toEqual(['千千静听', '快播', '比特币行情', '游戏']);
+    expect(listChildren('D:\\游戏')).toHaveLength(6);
     expect(listChildren('D:\\游戏').every((node) => node.kind === 'game')).toBe(true);
   });
 
@@ -24,5 +24,6 @@ describe('virtual file system', () => {
     expect(getParentPath('D:\\游戏')).toBe('D:');
     expect(getExplorerTitle('D:\\千千静听')).toBe('千千静听');
     expect(flattenFileSystem().some((node) => node.path === 'D:\\快播\\QvodPlayer.exe')).toBe(true);
+    expect(flattenFileSystem().some((node) => node.path === 'D:\\比特币行情\\BitcoinTicker.exe')).toBe(true);
   });
 });

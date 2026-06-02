@@ -14,6 +14,7 @@ describe('Desktop', () => {
     expect(screen.getByText('我的电脑')).toBeInTheDocument();
     expect(screen.getByText('回收站')).toBeInTheDocument();
     expect(screen.getByText('个人档案')).toBeInTheDocument();
+    expect(screen.getByText('比特币行情')).toBeInTheDocument();
     expect(screen.getByText('千千静听')).toBeInTheDocument();
     expect(screen.getByText('快播')).toBeInTheDocument();
     expect(screen.getByText('游戏')).toBeInTheDocument();

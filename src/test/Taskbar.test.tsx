@@ -41,5 +41,9 @@ describe('Taskbar', () => {
     fireEvent.click(screen.getByRole('button', { name: '开始菜单' }));
     fireEvent.click(screen.getByRole('button', { name: '个人档案' }));
     expect(useWindowStore.getState().windows[0]).toMatchObject({ appId: 'profile', title: '个人档案' });
+
+    fireEvent.click(screen.getByRole('button', { name: '开始菜单' }));
+    fireEvent.click(screen.getByRole('button', { name: '比特币行情' }));
+    expect(useWindowStore.getState().windows[1]).toMatchObject({ appId: 'bitcoin', title: '比特币实时行情' });
   });
 });

@@ -10,6 +10,7 @@ const DEFAULT_SPECS: Record<AppId, WindowSpec> = {
   'my-computer': { x: 180, y: 70, width: 640, height: 460, minWidth: 420, minHeight: 320 },
   'recycle-bin': { x: 220, y: 110, width: 460, height: 320, minWidth: 360, minHeight: 240 },
   profile: { x: 210, y: 58, width: 720, height: 520, minWidth: 560, minHeight: 420 },
+  bitcoin: { x: 230, y: 68, width: 720, height: 500, minWidth: 560, minHeight: 420 },
   music: { x: 240, y: 90, width: 520, height: 380, minWidth: 440, minHeight: 320 },
   video: { x: 190, y: 75, width: 720, height: 520, minWidth: 520, minHeight: 390 },
   games: { x: 210, y: 80, width: 620, height: 430, minWidth: 460, minHeight: 330 },
@@ -21,6 +22,7 @@ const SINGLETON_APPS = new Set<AppId>([
   'my-computer',
   'recycle-bin',
   'profile',
+  'bitcoin',
   'music',
   'video',
   'games'

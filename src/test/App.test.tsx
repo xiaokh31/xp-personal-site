@@ -1,11 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { detectMobile } from '../hooks/useIsMobile';
 
 const defaultMatchMedia = window.matchMedia;
 
 describe('App mobile fallback', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   afterEach(() => {
     window.matchMedia = defaultMatchMedia;
   });
@@ -21,7 +25,7 @@ describe('App mobile fallback', () => {
     expect(screen.getByTestId('desktop')).toBeInTheDocument();
   });
 
-  it('renders BSOD fallback on narrow or touch devices', () => {
+  it('renders BSOD fallback with a simple autoplay music player on narrow or touch devices', async () => {
     window.matchMedia = vi.fn((query: string) => ({
       matches: true,
       media: query,
@@ -35,5 +39,7 @@ describe('App mobile fallback', () => {
 
     render(<App />);
     expect(screen.getByText(/TOUCH_DEVICE_DETECTED/)).toBeInTheDocument();
+    expect(screen.getByLabelText('移动端音乐播放器')).toBeInTheDocument();
+    await waitFor(() => expect(HTMLMediaElement.prototype.play).toHaveBeenCalled());
   });
 });
