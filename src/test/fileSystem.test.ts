@@ -16,7 +16,7 @@ describe('virtual file system', () => {
 
   it('contains installed software folders and game shortcuts on D drive', () => {
     expect(listChildren('D:').map((node) => node.name)).toEqual(['千千静听', '快播', '比特币行情', '游戏']);
-    expect(listChildren('D:\\游戏')).toHaveLength(6);
+    expect(listChildren('D:\\游戏')).toHaveLength(8);
     expect(listChildren('D:\\游戏').every((node) => node.kind === 'game')).toBe(true);
   });
 

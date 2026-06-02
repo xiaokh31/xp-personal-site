@@ -48,6 +48,22 @@ export const GAMES: GameDefinition[] = [
     license: 'Original Mini Game',
     src: '/games/link-link/index.html',
     description: '复古图标配对消除，连线转折不超过两次。'
+  },
+  {
+    id: 'legend-176',
+    name: '1.76复古单机学习版',
+    type: '复古ARPG',
+    license: 'Original Learning Demo',
+    src: '/games/legend-176/index.html',
+    description: '原创 Canvas 单机 ARPG：移动、攻击、火球、刷怪、升级和掉落药水。'
+  },
+  {
+    id: 'plane-war',
+    name: '飞机大战',
+    type: '闯关射击',
+    license: 'Original Mini Game',
+    src: '/games/plane-war/index.html',
+    description: '原创 Canvas 飞行射击：关卡目标、敌机编队、Boss 航线、补给和积分挑战。'
   }
 ];
 

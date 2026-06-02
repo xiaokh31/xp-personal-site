@@ -85,7 +85,7 @@ export function VideoPlayer() {
           aria-label="在线视频链接"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="https://tianmagame.net/video.mp4"
+          placeholder="https://bittcm.com/video.mp4"
         />
         <button type="button" onClick={loadSource}>
           播放链接

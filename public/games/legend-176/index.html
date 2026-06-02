@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.76复古单机学习版</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; color: #f8e8b8; background: #090705; font-family: Tahoma, Arial, sans-serif; }
+      main { display: grid; height: 100%; grid-template-rows: auto 1fr auto; gap: 8px; padding: 10px; }
+      header, footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      h1 { margin: 0; color: #ffd36b; font-size: 18px; }
+      p { margin: 0; color: #c9b889; font-size: 12px; }
+      canvas { width: 100%; height: 100%; min-height: 0; border: 2px solid #8c6a2d; background: #15100c; image-rendering: pixelated; }
+      button { border: 1px solid #8c6a2d; padding: 5px 10px; color: #241507; background: #ffd36b; font: inherit; }
+      .hud { display: flex; gap: 10px; flex-wrap: wrap; color: #f8e8b8; font-size: 12px; }
+      .hud span { border: 1px solid #58401e; padding: 3px 6px; background: rgba(255, 211, 107, 0.1); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>1.76复古单机学习版</h1>
+          <p>原创 Canvas 学习 Demo：WASD/方向键移动，J 普攻，K 火球，H 喝药。</p>
+        </div>
+        <button id="restart" type="button">重新开始</button>
+      </header>
+      <canvas id="stage" width="860" height="520"></canvas>
+      <footer>
+        <div class="hud" id="hud"></div>
+        <p>安全区左上角，进入野外刷怪升级。仅供学习，未使用商业游戏素材。</p>
+      </footer>
+    </main>
+    <script>
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const hud = document.getElementById('hud');
+      const restart = document.getElementById('restart');
+      const keys = new Set();
+      const world = { w: 1600, h: 1100 };
+      const rng = (min, max) => min + Math.random() * (max - min);
+      let player;
+      let mobs;
+      let bolts;
+      let drops;
+      let messages;
+      let lastTime;
+      let attackCooldown;
+      let fireCooldown;
+      let spawnTimer;
+      let loopId;
+
+      function reset() {
+        player = { x: 190, y: 170, r: 18, hp: 120, maxHp: 120, mp: 60, maxMp: 60, level: 1, exp: 0, gold: 0, potions: 3, dirX: 1, dirY: 0 };
+        mobs = [];
+        bolts = [];
+        drops = [];
+        messages = ['村口守卫：出安全区后会刷新怪物，别忘了喝药。'];
+        attackCooldown = 0;
+        fireCooldown = 0;
+        spawnTimer = 0;
+        lastTime = performance.now();
+        for (let i = 0; i < 8; i += 1) spawnMob();
+        cancelAnimationFrame(loopId);
+        loopId = requestAnimationFrame(tick);
+      }
+
+      function spawnMob() {
+        const level = Math.max(1, player.level + Math.floor(Math.random() * 2));
+        mobs.push({
+          x: rng(520, world.w - 80),
+          y: rng(220, world.h - 80),
+          r: 16,
+          hp: 34 + level * 12,
+          maxHp: 34 + level * 12,
+          level,
+          speed: 38 + level * 4,
+          hit: 8 + level * 2,
+          cooldown: 0
+        });
+      }
+
+      function addMessage(text) {
+        messages.unshift(text);
+        messages = messages.slice(0, 4);
+      }
+
+      function distance(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function gainExp(amount) {
+        player.exp += amount;
+        const need = player.level * 80;
+        if (player.exp >= need) {
+          player.exp -= need;
+          player.level += 1;
+          player.maxHp += 18;
+          player.maxMp += 8;
+          player.hp = player.maxHp;
+          player.mp = player.maxMp;
+          addMessage(`升级了！当前等级 ${player.level}`);
+        }
+      }
+
+      function damageMob(mob, amount) {
+        mob.hp -= amount;
+        if (mob.hp <= 0) {
+          player.gold += 3 + mob.level * 2;
+          gainExp(22 + mob.level * 8);
+          if (Math.random() > 0.65) drops.push({ x: mob.x, y: mob.y, type: 'potion', r: 10 });
+          addMessage(`击败野怪 Lv.${mob.level}`);
+          mobs = mobs.filter((item) => item !== mob);
+        }
+      }
+
+      function attack() {
+        if (attackCooldown > 0) return;
+        attackCooldown = 0.42;
+        const target = mobs.find((mob) => distance(player, mob) < 54);
+        if (target) damageMob(target, 22 + player.level * 5);
+      }
+
+      function castFireball() {
+        if (fireCooldown > 0 || player.mp < 12) return;
+        fireCooldown = 0.8;
+        player.mp -= 12;
+        const mag = Math.hypot(player.dirX, player.dirY) || 1;
+        bolts.push({ x: player.x, y: player.y, vx: (player.dirX / mag) * 260, vy: (player.dirY / mag) * 260, life: 1.8, r: 8 });
+      }
+
+      function drinkPotion() {
+        if (player.potions <= 0 || player.hp >= player.maxHp) return;
+        player.potions -= 1;
+        player.hp = Math.min(player.maxHp, player.hp + 55);
+        addMessage('使用了金创药');
+      }
+
+      function update(dt) {
+        attackCooldown = Math.max(0, attackCooldown - dt);
+        fireCooldown = Math.max(0, fireCooldown - dt);
+        player.mp = Math.min(player.maxMp, player.mp + dt * 3);
+        let dx = 0;
+        let dy = 0;
+        if (keys.has('arrowup') || keys.has('w')) dy -= 1;
+        if (keys.has('arrowdown') || keys.has('s')) dy += 1;
+        if (keys.has('arrowleft') || keys.has('a')) dx -= 1;
+        if (keys.has('arrowright') || keys.has('d')) dx += 1;
+        if (dx || dy) {
+          const mag = Math.hypot(dx, dy);
+          player.dirX = dx / mag;
+          player.dirY = dy / mag;
+          player.x = Math.max(30, Math.min(world.w - 30, player.x + player.dirX * 155 * dt));
+          player.y = Math.max(30, Math.min(world.h - 30, player.y + player.dirY * 155 * dt));
+        }
+
+        bolts.forEach((bolt) => {
+          bolt.x += bolt.vx * dt;
+          bolt.y += bolt.vy * dt;
+          bolt.life -= dt;
+          mobs.forEach((mob) => {
+            if (bolt.life > 0 && distance(bolt, mob) < bolt.r + mob.r) {
+              bolt.life = 0;
+              damageMob(mob, 34 + player.level * 8);
+            }
+          });
+        });
+        bolts = bolts.filter((bolt) => bolt.life > 0);
+
+        mobs.forEach((mob) => {
+          mob.cooldown = Math.max(0, mob.cooldown - dt);
+          const dist = distance(player, mob);
+          if (dist < 330) {
+            mob.x += ((player.x - mob.x) / dist) * mob.speed * dt;
+            mob.y += ((player.y - mob.y) / dist) * mob.speed * dt;
+          }
+          if (dist < player.r + mob.r + 6 && mob.cooldown === 0) {
+            mob.cooldown = 1.1;
+            player.hp -= mob.hit;
+            addMessage(`受到 ${mob.hit} 点伤害`);
+          }
+        });
+
+        drops.forEach((drop) => {
+          if (distance(player, drop) < player.r + drop.r) {
+            player.potions += 1;
+            drop.picked = true;
+            addMessage('捡到金创药');
+          }
+        });
+        drops = drops.filter((drop) => !drop.picked);
+
+        spawnTimer += dt;
+        if (spawnTimer > 4 && mobs.length < 14) {
+          spawnTimer = 0;
+          spawnMob();
+        }
+        if (player.hp <= 0) {
+          addMessage('你倒下了，回到安全区。');
+          player.x = 190;
+          player.y = 170;
+          player.hp = player.maxHp;
+          player.mp = player.maxMp;
+          player.gold = Math.max(0, player.gold - 10);
+        }
+      }
+
+      function bar(x, y, w, value, max, color) {
+        ctx.fillStyle = '#1f1410';
+        ctx.fillRect(x, y, w, 6);
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w * Math.max(0, value / max), 6);
+        ctx.strokeStyle = '#000';
+        ctx.strokeRect(x, y, w, 6);
+      }
+
+      function draw() {
+        const camX = Math.max(0, Math.min(world.w - canvas.width, player.x - canvas.width / 2));
+        const camY = Math.max(0, Math.min(world.h - canvas.height, player.y - canvas.height / 2));
+        ctx.save();
+        ctx.translate(-camX, -camY);
+        ctx.fillStyle = '#23402a';
+        ctx.fillRect(0, 0, world.w, world.h);
+        for (let x = 0; x < world.w; x += 80) {
+          for (let y = 0; y < world.h; y += 80) {
+            ctx.fillStyle = (x + y) % 160 === 0 ? '#2d4a30' : '#203821';
+            ctx.fillRect(x, y, 80, 80);
+          }
+        }
+        ctx.fillStyle = '#4a3a22';
+        ctx.fillRect(90, 80, 310, 230);
+        ctx.strokeStyle = '#f0c56a';
+        ctx.strokeRect(90, 80, 310, 230);
+        ctx.fillStyle = '#d7b05b';
+        ctx.fillRect(120, 120, 70, 70);
+        ctx.fillRect(255, 130, 80, 60);
+        ctx.fillStyle = '#f8e8b8';
+        ctx.fillText('安全区', 220, 105);
+        ctx.fillStyle = '#5b3a17';
+        ctx.fillRect(370, 120, 22, 70);
+        ctx.fillStyle = '#ffd36b';
+        ctx.fillRect(364, 112, 34, 16);
+        ctx.fillStyle = '#f8e8b8';
+        ctx.fillText('守卫', 352, 205);
+
+        drops.forEach((drop) => {
+          ctx.fillStyle = '#e13c33';
+          ctx.beginPath();
+          ctx.arc(drop.x, drop.y, drop.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(drop.x - 2, drop.y - 6, 4, 12);
+          ctx.fillRect(drop.x - 6, drop.y - 2, 12, 4);
+        });
+        mobs.forEach((mob) => {
+          ctx.fillStyle = '#6f2424';
+          ctx.beginPath();
+          ctx.arc(mob.x, mob.y, mob.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffdd95';
+          ctx.fillRect(mob.x - 8, mob.y - 4, 5, 4);
+          ctx.fillRect(mob.x + 3, mob.y - 4, 5, 4);
+          bar(mob.x - 20, mob.y - 26, 40, mob.hp, mob.maxHp, '#e84b4b');
+        });
+        bolts.forEach((bolt) => {
+          ctx.fillStyle = '#ff8c20';
+          ctx.beginPath();
+          ctx.arc(bolt.x, bolt.y, bolt.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffd36b';
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#285bd4';
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f8e8b8';
+        ctx.fillRect(player.x - 6, player.y - 11, 12, 10);
+        ctx.strokeStyle = '#d9e7ff';
+        ctx.beginPath();
+        ctx.moveTo(player.x + player.dirX * 12, player.y + player.dirY * 12);
+        ctx.lineTo(player.x + player.dirX * 32, player.y + player.dirY * 32);
+        ctx.stroke();
+        bar(player.x - 24, player.y - 32, 48, player.hp, player.maxHp, '#e84b4b');
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(10, 10, 250, 82);
+        bar(22, 26, 140, player.hp, player.maxHp, '#e84b4b');
+        bar(22, 45, 140, player.mp, player.maxMp, '#4d8dff');
+        bar(22, 64, 140, player.exp, player.level * 80, '#f2c84b');
+        ctx.fillStyle = '#f8e8b8';
+        ctx.fillText(`Lv.${player.level}  金币:${player.gold}  药:${player.potions}`, 172, 33);
+        ctx.fillText('HP', 174, 50);
+        ctx.fillText('EXP', 174, 69);
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(10, canvas.height - 90, 410, 80);
+        ctx.fillStyle = '#f8e8b8';
+        messages.forEach((message, index) => ctx.fillText(message, 20, canvas.height - 68 + index * 17));
+        hud.innerHTML = `<span>等级 ${player.level}</span><span>HP ${Math.ceil(player.hp)}/${player.maxHp}</span><span>MP ${Math.ceil(player.mp)}/${player.maxMp}</span><span>金币 ${player.gold}</span><span>药水 ${player.potions}</span><span>怪物 ${mobs.length}</span>`;
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        update(dt);
+        draw();
+        loopId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('keydown', (event) => {
+        const key = event.key.toLowerCase();
+        keys.add(key);
+        if (key === 'j') attack();
+        if (key === 'k') castFireball();
+        if (key === 'h') drinkPotion();
+      });
+      window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
+      restart.addEventListener('click', reset);
+      reset();
+    </script>
+  </body>
+</html>

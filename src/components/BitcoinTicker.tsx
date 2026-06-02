@@ -13,6 +13,8 @@ import {
 } from '../lib/bitcoinMarket';
 
 const RANGE_IDS = Object.keys(BITCOIN_RANGES) as BitcoinRangeId[];
+const QUOTE_REFRESH_MS = 5_000;
+const CHART_REFRESH_MS = 15_000;
 
 export function BitcoinTicker() {
   const [quote, setQuote] = useState<BitcoinQuote>();
@@ -20,19 +22,26 @@ export function BitcoinTicker() {
   const [points, setPoints] = useState<BitcoinPricePoint[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [lastChartUpdatedAt, setLastChartUpdatedAt] = useState<number>();
   const path = useMemo(() => buildLinePath(points, 640, 210), [points]);
   const isPositive = (quote?.change24h ?? 0) >= 0;
 
   useEffect(() => {
     let disposed = false;
+    let activeController: AbortController | undefined;
 
     const loadQuote = async () => {
+      activeController?.abort();
+      activeController = new AbortController();
       try {
-        const nextQuote = await fetchBitcoinQuote();
+        const nextQuote = await fetchBitcoinQuote(activeController.signal);
         if (!disposed) {
           setQuote(nextQuote);
         }
       } catch (caught) {
+        if (caught instanceof DOMException && caught.name === 'AbortError') {
+          return;
+        }
         if (!disposed) {
           setError(caught instanceof Error ? caught.message : '行情接口请求失败');
         }
@@ -40,37 +49,53 @@ export function BitcoinTicker() {
     };
 
     void loadQuote();
-    const timer = window.setInterval(loadQuote, 30_000);
+    const timer = window.setInterval(loadQuote, QUOTE_REFRESH_MS);
     return () => {
       disposed = true;
+      activeController?.abort();
       window.clearInterval(timer);
     };
   }, []);
 
   useEffect(() => {
     let disposed = false;
-    setIsLoading(true);
-    setError('');
+    let controller: AbortController | undefined;
 
-    fetchBitcoinChart(rangeId)
-      .then((nextPoints) => {
+    const loadChart = async (showLoading: boolean) => {
+      controller?.abort();
+      controller = new AbortController();
+      if (showLoading) {
+        setIsLoading(true);
+      }
+      setError('');
+
+      try {
+        const nextPoints = await fetchBitcoinChart(rangeId, Date.now(), controller.signal);
         if (!disposed) {
           setPoints(nextPoints);
+          setLastChartUpdatedAt(Date.now());
         }
-      })
-      .catch((caught) => {
+      } catch (caught) {
+        if (caught instanceof DOMException && caught.name === 'AbortError') {
+          return;
+        }
         if (!disposed) {
           setError(caught instanceof Error ? caught.message : '行情曲线请求失败');
         }
-      })
-      .finally(() => {
+      } finally {
         if (!disposed) {
           setIsLoading(false);
         }
-      });
+      }
+    };
+
+    void loadChart(true);
+    const timer = window.setInterval(() => void loadChart(false), CHART_REFRESH_MS);
 
     return () => {
       disposed = true;
+      controller?.abort();
+      window.clearInterval(timer);
     };
   }, [rangeId]);
 
@@ -81,7 +106,7 @@ export function BitcoinTicker() {
           <span className="bitcoinSymbol">₿</span>
           <div>
             <h2>BTC / USD</h2>
-            <p>CoinGecko keyless public API</p>
+            <p>Binance primary feed · Coinbase fallback</p>
           </div>
         </div>
         <span className="bitcoinBadge">LIVE</span>
@@ -103,8 +128,8 @@ export function BitcoinTicker() {
           <strong>{quote ? formatCompactUsd(quote.volume24h) : '--'}</strong>
         </div>
         <div>
-          <span>市值</span>
-          <strong>{quote ? formatCompactUsd(quote.marketCap) : '--'}</strong>
+          <span>24h 高/低</span>
+          <strong>{quote ? `${formatUsd(quote.high24h, 0)} / ${formatUsd(quote.low24h, 0)}` : '--'}</strong>
         </div>
       </div>
 
@@ -141,10 +166,14 @@ export function BitcoinTicker() {
 
       <footer className="bitcoinFooter">
         <span>
-          最近更新：
+          价格更新：
           {quote ? new Date(quote.lastUpdatedAt).toLocaleString('zh-CN', { hour12: false }) : '--'}
         </span>
-        <span>仅展示市场数据，不构成投资建议。</span>
+        <span>
+          曲线更新：
+          {lastChartUpdatedAt ? new Date(lastChartUpdatedAt).toLocaleTimeString('zh-CN', { hour12: false }) : '--'}
+        </span>
+        <span>来源：{quote?.source ?? 'Binance/Coinbase'}，仅展示市场数据，不构成投资建议。</span>
       </footer>
       {error ? <p className="bitcoinError">{error}</p> : null}
     </section>

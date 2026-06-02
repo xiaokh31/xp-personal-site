@@ -1738,6 +1738,385 @@ button {
   background: #000080;
 }
 
+.theme-cyber {
+  color: #dffcff;
+}
+
+.theme-cyber .desktopSurface {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(0, 245, 255, 0.28), transparent 28%),
+    radial-gradient(circle at 78% 14%, rgba(255, 44, 214, 0.26), transparent 24%),
+    radial-gradient(circle at 64% 78%, rgba(255, 222, 81, 0.16), transparent 24%),
+    linear-gradient(135deg, #050917, #091d33 46%, #160720 72%, #03050d);
+}
+
+.theme-cyber .desktopSurface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(54, 244, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 56, 216, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  animation: cyberGridDrift 16s linear infinite;
+}
+
+.theme-cyber .desktopSurface::after {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 18%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6px);
+  opacity: 0.62;
+  animation: cyberScan 5s linear infinite;
+}
+
+.theme-cyber .desktopIcon {
+  color: #eaffff;
+  text-shadow: 0 0 7px rgba(0, 245, 255, 0.9), 1px 1px 2px #02030a;
+}
+
+.theme-cyber .desktopIcon-selected {
+  border-color: rgba(51, 251, 255, 0.92);
+  background: rgba(6, 26, 56, 0.68);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.44), inset 0 0 18px rgba(255, 45, 214, 0.2);
+}
+
+.theme-cyber .selectionMarquee {
+  border-color: #37f7ff;
+  background: rgba(0, 245, 255, 0.18);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.48);
+}
+
+.theme-cyber .xpWindow {
+  border: 1px solid rgba(55, 247, 255, 0.56);
+  background: rgba(5, 9, 23, 0.92);
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.34), 0 0 52px rgba(255, 44, 214, 0.2);
+}
+
+.theme-cyber .xpWindow .title-bar {
+  border-bottom: 1px solid rgba(55, 247, 255, 0.5);
+  color: #f7ffff;
+  background:
+    linear-gradient(90deg, rgba(0, 245, 255, 0.92), rgba(75, 67, 255, 0.86) 46%, rgba(255, 44, 214, 0.88));
+  text-shadow: 0 0 7px rgba(0, 0, 0, 0.9);
+}
+
+.theme-cyber .xpWindow:not(.xpWindow-active) .title-bar {
+  background: linear-gradient(90deg, #1b3756, #362450);
+}
+
+.theme-cyber .xpWindowBody {
+  color: #dffcff;
+  background: #07101d;
+}
+
+.theme-cyber .taskbar {
+  border-top: 1px solid rgba(55, 247, 255, 0.48);
+  background:
+    linear-gradient(90deg, rgba(0, 245, 255, 0.22), transparent 26%, rgba(255, 44, 214, 0.24)),
+    linear-gradient(#08152a, #06101f);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.24), 0 -2px 18px rgba(0, 245, 255, 0.24);
+}
+
+.theme-cyber .startButton {
+  border: 1px solid rgba(70, 255, 255, 0.82);
+  border-radius: 0 8px 8px 0;
+  color: #06101f;
+  background: linear-gradient(135deg, #47fbff, #f6ff55 52%, #ff3fce);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.7), 0 0 18px rgba(0, 245, 255, 0.48);
+  text-shadow: none;
+}
+
+.theme-cyber .startButton-active {
+  filter: saturate(1.18) brightness(0.9);
+  box-shadow: inset 0 0 12px rgba(4, 7, 15, 0.45), 0 0 22px rgba(255, 44, 214, 0.5);
+}
+
+.theme-cyber .startFlag {
+  background: linear-gradient(135deg, #37f7ff 0 50%, #ff2cd6 50%);
+  box-shadow: 0 0 12px rgba(55, 247, 255, 0.8);
+}
+
+.theme-cyber .startMenu {
+  border-color: rgba(55, 247, 255, 0.8);
+  border-radius: 6px 6px 0 0;
+  color: #eaffff;
+  background:
+    linear-gradient(135deg, rgba(5, 10, 25, 0.98), rgba(15, 5, 28, 0.96));
+  box-shadow: 0 0 28px rgba(0, 245, 255, 0.35), 0 0 60px rgba(255, 44, 214, 0.22);
+}
+
+.theme-cyber .startMenuHeader,
+.theme-cyber .startMenuFooter {
+  background:
+    linear-gradient(90deg, rgba(0, 245, 255, 0.3), transparent),
+    linear-gradient(90deg, #061c35, #2a1240);
+}
+
+.theme-cyber .startMenuAvatar {
+  border-color: #37f7ff;
+  color: #06101f;
+  background: linear-gradient(135deg, #f6ff55, #37f7ff 52%, #ff2cd6);
+  box-shadow: 0 0 14px rgba(55, 247, 255, 0.62);
+}
+
+.theme-cyber .startMenuIcon {
+  border-color: rgba(55, 247, 255, 0.72);
+  background: linear-gradient(135deg, rgba(55, 247, 255, 0.9), rgba(255, 44, 214, 0.72));
+  box-shadow: 0 0 10px rgba(55, 247, 255, 0.35);
+}
+
+.theme-cyber .startMenuSeparator {
+  background: rgba(55, 247, 255, 0.32);
+}
+
+.theme-cyber .themeChooser > span {
+  color: #7dfbff;
+}
+
+.theme-cyber .startMenuBody > button,
+.theme-cyber .themeChoice {
+  color: #eaffff;
+}
+
+.theme-cyber .startMenuBody > button:hover,
+.theme-cyber .themeChoice:hover,
+.theme-cyber .themeChoice-active {
+  color: #07101d;
+  background: linear-gradient(90deg, #37f7ff, #ff2cd6);
+}
+
+.theme-cyber .taskbarProgram {
+  border-color: rgba(55, 247, 255, 0.58);
+  color: #eaffff;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.24), rgba(255, 44, 214, 0.18));
+  box-shadow: inset 0 0 12px rgba(0, 245, 255, 0.18);
+}
+
+.theme-cyber .taskbarProgram-active {
+  color: #07101d;
+  background: linear-gradient(135deg, #37f7ff, #f6ff55);
+  text-shadow: none;
+}
+
+.theme-cyber .systemTray {
+  border-left-color: rgba(55, 247, 255, 0.5);
+  color: #eaffff;
+  background: rgba(5, 14, 30, 0.78);
+  box-shadow: inset 0 0 12px rgba(0, 245, 255, 0.16);
+}
+
+.theme-cyber .trayIcon {
+  border-color: #37f7ff;
+  background: linear-gradient(135deg, #37f7ff 0 48%, #ff2cd6 49% 100%);
+  box-shadow: 0 0 9px rgba(55, 247, 255, 0.8);
+}
+
+.theme-cyber .title-bar-controls .windowControl {
+  border-color: rgba(55, 247, 255, 0.8);
+  background: linear-gradient(135deg, #f9ffff, #37f7ff 48%, #2432ff 49%, #ff2cd6);
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.74), 0 0 9px rgba(0, 245, 255, 0.54);
+}
+
+.theme-cyber .windowControl-close {
+  border-color: rgba(255, 83, 168, 0.9);
+  background: linear-gradient(135deg, #fff3fb, #ff42b9 48%, #a20858 49%, #ff795d);
+}
+
+.theme-cyber .explorerToolbar,
+.theme-cyber .explorerStatus {
+  border-color: rgba(55, 247, 255, 0.28);
+  color: #dffcff;
+  background: linear-gradient(90deg, rgba(7, 20, 39, 0.96), rgba(30, 12, 45, 0.94));
+}
+
+.theme-cyber .explorerToolbar input {
+  border: 1px solid rgba(55, 247, 255, 0.42);
+  color: #eaffff;
+  background: rgba(2, 6, 14, 0.7);
+}
+
+.theme-cyber .fileGrid,
+.theme-cyber .gameGrid {
+  background:
+    linear-gradient(rgba(55, 247, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 44, 214, 0.04) 1px, transparent 1px),
+    #07101d;
+  background-size: 34px 34px;
+}
+
+.theme-cyber .fileItem,
+.theme-cyber .gameTile {
+  color: #eaffff;
+  border-color: rgba(55, 247, 255, 0.2);
+  background: rgba(8, 22, 43, 0.72);
+}
+
+.theme-cyber .fileItem-selected,
+.theme-cyber .fileItem:focus-visible,
+.theme-cyber .gameTile:hover,
+.theme-cyber .gameTile:focus-visible {
+  border-color: #37f7ff;
+  background: rgba(0, 245, 255, 0.16);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.28);
+}
+
+.theme-cyber .gameTile span,
+.theme-cyber .gameTile small {
+  color: #a9f8ff;
+}
+
+.theme-cyber .gameFrame {
+  background:
+    radial-gradient(circle at 22% 0, rgba(0, 245, 255, 0.16), transparent 32%),
+    linear-gradient(135deg, #040813, #10071a);
+}
+
+.theme-cyber .gameMeta {
+  color: #eaffff;
+}
+
+.theme-cyber .gameMeta span {
+  color: #8dfbff;
+}
+
+.theme-cyber .profileApp {
+  background:
+    linear-gradient(rgba(55, 247, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 44, 214, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 14% 12%, rgba(0, 245, 255, 0.24), transparent 28%),
+    radial-gradient(circle at 86% 10%, rgba(255, 44, 214, 0.22), transparent 24%),
+    linear-gradient(145deg, #030712, #081b32 54%, #17091d);
+  background-size: 42px 42px, 42px 42px, auto, auto, auto;
+}
+
+.theme-cyber .profileAvatar {
+  border-color: #37f7ff;
+  box-shadow: 0 0 24px rgba(55, 247, 255, 0.68), 0 0 44px rgba(255, 44, 214, 0.28);
+}
+
+.theme-cyber .profileHeadline h2 {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(55, 247, 255, 0.7);
+}
+
+.theme-cyber .profileStatus,
+.theme-cyber .bitcoinBadge {
+  border-color: #f6ff55;
+  color: #faffad;
+  background: rgba(246, 255, 85, 0.12);
+}
+
+.theme-cyber .profileConsole,
+.theme-cyber .profileCard,
+.theme-cyber .bitcoinQuotePanel > div,
+.theme-cyber .bitcoinChart,
+.theme-cyber .musicSkinHeader,
+.theme-cyber .musicScreen,
+.theme-cyber .playlist,
+.theme-cyber .videoStage {
+  border-color: rgba(55, 247, 255, 0.42);
+  background: rgba(2, 7, 16, 0.72);
+  box-shadow: inset 0 0 18px rgba(0, 245, 255, 0.12), 0 0 18px rgba(255, 44, 214, 0.1);
+}
+
+.theme-cyber .profileCard h3,
+.theme-cyber .bitcoinChartLine {
+  color: #faffad;
+}
+
+.theme-cyber .skillCloud span,
+.theme-cyber .profileLinks a {
+  border-color: rgba(55, 247, 255, 0.42);
+  color: #eaffff;
+  background: rgba(0, 245, 255, 0.1);
+}
+
+.theme-cyber .bitcoinTicker {
+  background:
+    radial-gradient(circle at 18% 10%, rgba(246, 255, 85, 0.18), transparent 24%),
+    radial-gradient(circle at 84% 14%, rgba(255, 44, 214, 0.22), transparent 24%),
+    linear-gradient(145deg, #030712, #06182e 58%, #120818);
+}
+
+.theme-cyber .bitcoinSymbol {
+  border-color: #f6ff55;
+  background: linear-gradient(135deg, #faffad, #f4a605 55%, #ff2cd6);
+  box-shadow: 0 0 20px rgba(246, 255, 85, 0.48), 0 0 30px rgba(255, 44, 214, 0.24);
+}
+
+.theme-cyber .bitcoinRangeTabs button {
+  border-color: rgba(55, 247, 255, 0.45);
+  color: #eaffff;
+  background: rgba(0, 245, 255, 0.08);
+}
+
+.theme-cyber .bitcoinRangeTabs button[aria-selected="true"] {
+  color: #07101d;
+  background: linear-gradient(90deg, #37f7ff, #f6ff55);
+}
+
+.theme-cyber .bitcoinChart {
+  background:
+    linear-gradient(rgba(55, 247, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 44, 214, 0.09) 1px, transparent 1px),
+    rgba(1, 5, 12, 0.72);
+  background-size: 100% 42px, 80px 100%;
+}
+
+.theme-cyber .bitcoinChartLine {
+  stroke: #37f7ff;
+  filter: drop-shadow(0 0 10px rgba(55, 247, 255, 0.78));
+}
+
+.theme-cyber .musicPlayer,
+.theme-cyber .videoPlayer {
+  color: #eaffff;
+  background:
+    radial-gradient(circle at 18% 0, rgba(0, 245, 255, 0.2), transparent 32%),
+    linear-gradient(135deg, #030712, #10152a 52%, #180820);
+}
+
+.theme-cyber .musicSkinHeader {
+  color: #eaffff;
+}
+
+.theme-cyber .playlistItem {
+  color: #eaffff;
+}
+
+.theme-cyber .playlistItem-active {
+  color: #07101d;
+  background: linear-gradient(90deg, #37f7ff, #ff2cd6);
+}
+
+.theme-cyber .mediaDisclaimer,
+.theme-cyber .qvodHeader span {
+  color: #8dfbff;
+}
+
+@keyframes cyberGridDrift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 52px 52px, -52px 52px;
+  }
+}
+
+@keyframes cyberScan {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 0 0, 0 60px;
+  }
+}
+
 @media (max-width: 767px) {
   html,
   body,

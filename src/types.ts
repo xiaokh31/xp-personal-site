@@ -105,4 +105,4 @@ export interface Rect {
   height: number;
 }
 
-export type ThemeId = 'luna' | 'classic';
+export type ThemeId = 'luna' | 'classic' | 'cyber';

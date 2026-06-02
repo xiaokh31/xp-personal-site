@@ -23,11 +23,11 @@ describe('VideoPlayer', () => {
   });
 
   it('validates supported video URLs', () => {
-    expect(isSupportedVideoUrl('https://tianmagame.net/video.mp4')).toBe(true);
-    expect(isSupportedVideoUrl('https://tianmagame.net/live.m3u8?token=1')).toBe(true);
-    expect(isSupportedVideoUrl('ftp://tianmagame.net/video.mp4')).toBe(false);
-    expect(isSupportedVideoUrl('https://tianmagame.net/video.mov')).toBe(false);
-    expect(isHlsUrl('https://tianmagame.net/live.m3u8')).toBe(true);
+    expect(isSupportedVideoUrl('https://bittcm.com/video.mp4')).toBe(true);
+    expect(isSupportedVideoUrl('https://bittcm.com/live.m3u8?token=1')).toBe(true);
+    expect(isSupportedVideoUrl('ftp://bittcm.com/video.mp4')).toBe(false);
+    expect(isSupportedVideoUrl('https://bittcm.com/video.mov')).toBe(false);
+    expect(isHlsUrl('https://bittcm.com/live.m3u8')).toBe(true);
   });
 
   it('loads direct mp4 links into the native video element', async () => {
@@ -47,7 +47,7 @@ describe('VideoPlayer', () => {
     render(<VideoPlayer />);
 
     fireEvent.change(screen.getByLabelText('在线视频链接'), {
-      target: { value: 'https://tianmagame.net/movie.avi' }
+      target: { value: 'https://bittcm.com/movie.avi' }
     });
     fireEvent.click(screen.getByRole('button', { name: '播放链接' }));
 
@@ -58,12 +58,12 @@ describe('VideoPlayer', () => {
     render(<VideoPlayer />);
 
     fireEvent.change(screen.getByLabelText('在线视频链接'), {
-      target: { value: 'https://tianmagame.net/live.m3u8' }
+      target: { value: 'https://bittcm.com/live.m3u8' }
     });
     fireEvent.click(screen.getByRole('button', { name: '播放链接' }));
 
     await waitFor(() => expect(Hls).toHaveBeenCalledTimes(1));
-    expect(hlsMock.loadSource).toHaveBeenCalledWith('https://tianmagame.net/live.m3u8');
+    expect(hlsMock.loadSource).toHaveBeenCalledWith('https://bittcm.com/live.m3u8');
     expect(hlsMock.attachMedia).toHaveBeenCalledWith(screen.getByTestId('qvod-video'));
   });
 });

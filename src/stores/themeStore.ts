@@ -2,10 +2,12 @@ import { create } from 'zustand';
 import type { ThemeId } from '../types';
 
 const STORAGE_KEY = 'xp-personal-site-theme';
+const THEME_ORDER: ThemeId[] = ['luna', 'classic', 'cyber'];
 
 export const THEME_LABELS: Record<ThemeId, string> = {
   luna: 'Windows XP Luna',
-  classic: 'Windows Classic'
+  classic: 'Windows Classic',
+  cyber: '酷炫电子风格'
 };
 
 function readInitialTheme(): ThemeId {
@@ -14,7 +16,7 @@ function readInitialTheme(): ThemeId {
   }
 
   const stored = window.localStorage.getItem(STORAGE_KEY);
-  return stored === 'classic' || stored === 'luna' ? stored : 'luna';
+  return stored === 'classic' || stored === 'luna' || stored === 'cyber' ? stored : 'luna';
 }
 
 interface ThemeStore {
@@ -35,7 +37,9 @@ export const useThemeStore = create<ThemeStore>((set, get) => ({
   },
 
   toggleTheme: () => {
-    get().setTheme(get().theme === 'luna' ? 'classic' : 'luna');
+    const currentIndex = THEME_ORDER.indexOf(get().theme);
+    const nextTheme = THEME_ORDER[(currentIndex + 1) % THEME_ORDER.length] ?? 'luna';
+    get().setTheme(nextTheme);
   },
 
   reset: () => {

@@ -39,6 +39,10 @@ describe('Taskbar', () => {
     expect(useThemeStore.getState().theme).toBe('classic');
 
     fireEvent.click(screen.getByRole('button', { name: '开始菜单' }));
+    fireEvent.click(screen.getByRole('button', { name: '酷炫电子风格' }));
+    expect(useThemeStore.getState().theme).toBe('cyber');
+
+    fireEvent.click(screen.getByRole('button', { name: '开始菜单' }));
     fireEvent.click(screen.getByRole('button', { name: '个人档案' }));
     expect(useWindowStore.getState().windows[0]).toMatchObject({ appId: 'profile', title: '个人档案' });
 

@@ -26,6 +26,6 @@ export const profile = {
   links: [
     { label: 'GitHub', value: 'https://github.com/xiaokh31' },
     { label: 'Email', value: 'xiaokhdev@gmail.com' },
-    { label: 'Blog', value: 'https://tianmagame.net' }
+    { label: 'Blog', value: 'https://bittcm.com' }
   ]
 };

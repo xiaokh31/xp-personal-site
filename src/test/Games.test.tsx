@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { GameFrame } from '../components/GameFrame';
 import { GamesDirectory } from '../components/GamesDirectory';
@@ -39,6 +41,8 @@ describe('Games', () => {
       expect(screen.getByText(game.name)).toBeInTheDocument();
     }
     expect(screen.getByText('连连看')).toBeInTheDocument();
+    expect(screen.getByText('1.76复古单机学习版')).toBeInTheDocument();
+    expect(screen.getByText('飞机大战')).toBeInTheDocument();
 
     fireEvent.doubleClick(screen.getByText('2048'));
     expect(useWindowStore.getState().windows[0]).toMatchObject({ appId: 'game', title: '2048' });
@@ -51,5 +55,20 @@ describe('Games', () => {
     expect(screen.getByTitle('2048')).toHaveAttribute('src', '/games/2048/index.html');
     fireEvent.click(screen.getByRole('button', { name: 'close-game' }));
     expect(screen.queryByTitle('2048')).not.toBeInTheDocument();
+  });
+
+  it('ships the original plane war level game asset', () => {
+    const planeWar = GAMES.find((game) => game.id === 'plane-war');
+
+    expect(planeWar).toMatchObject({
+      name: '飞机大战',
+      src: '/games/plane-war/index.html'
+    });
+
+    const html = readFileSync(resolve(process.cwd(), 'public/games/plane-war/index.html'), 'utf8');
+    expect(html).toContain('<canvas id="battlefield"');
+    expect(html).toContain('function setupLevel()');
+    expect(html).toContain('function spawnBoss()');
+    expect(html).toContain('function shoot()');
   });
 });

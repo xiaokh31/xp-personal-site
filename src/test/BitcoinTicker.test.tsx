@@ -9,23 +9,20 @@ describe('BitcoinTicker', () => {
       vi.fn(async (url: string) => ({
         ok: true,
         json: async () =>
-          url.includes('/simple/price')
+          url.includes('/ticker/24hr')
             ? {
-                bitcoin: {
-                  usd: 100000,
-                  usd_market_cap: 2000000000000,
-                  usd_24h_vol: 50000000000,
-                  usd_24h_change: 2.5,
-                  last_updated_at: 1780290000
-                }
+                lastPrice: '100000',
+                priceChangePercent: '2.5',
+                quoteVolume: '50000000000',
+                highPrice: '102000',
+                lowPrice: '98000',
+                closeTime: 1780290000000
               }
-            : {
-                prices: [
-                  [1000, 99000],
-                  [2000, 100000],
-                  [3000, 101000]
-                ]
-              }
+            : [
+                [1000, '99000', '100000', '99000', '99000', '1', 1000, '1', 1, '1', '1', '0'],
+                [2000, '100000', '101000', '100000', '100000', '1', 2000, '1', 1, '1', '1', '0'],
+                [3000, '101000', '102000', '101000', '101000', '1', 3000, '1', 1, '1', '1', '0']
+              ]
       }))
     );
   });
